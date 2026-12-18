@@ -9,7 +9,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 CURRENT_VERSION = "2.2.0"
-CURRENT_DOI = "10.5281/zenodo.25400577"
+CURRENT_DOI = "10.5281/zenodo.25400944"
 PRECURSOR_DOI = "10.5281/zenodo.20825334"
 REQUIRED_FILES = [
     "README.md", "CITATION.cff", ".zenodo.json", "LICENSE", "LICENSE_CODE_MIT", "requirements.txt", "CHANGELOG.md",

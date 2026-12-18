@@ -4,9 +4,9 @@ Manuscript: **AI-Assisted Security Monitoring in 5G-Enabled UAS Wireless Network
 
 Artifact: **5G/UAS Wireless-Security Co-Simulation Dataset and Reproducibility Artifact for AI-Assisted Security Monitoring**, version 2.2.0
 
-Companion Zenodo DOI: **10.5281/zenodo.25400577**
+Companion Zenodo DOI: **10.5281/zenodo.25400944**
 
-Public Zenodo record: https://zenodo.org/records/25400577
+Public Zenodo record: https://zenodo.org/records/25400944
 
 Previous published artifact version: **2.0.0**, DOI **10.5281/zenodo.22709680**
 
@@ -23,5 +23,5 @@ Publication repository: https://github.com/oltoHalmstad/ai-security-monitoring-5
 - `results/window_level_model_metrics.csv` supports the secondary 70/30 results in Online Resource 5 of the revised manuscript.
 - The Zenodo v2.2.0 package contains exact copies of all 9 manuscript figures under `figures/manuscript/`.
 - Primary Zenodo license is CC BY 4.0; original research code is additionally MIT-licensed.
-- The version 2.2.0 companion DOI is **10.5281/zenodo.25400577**. The previously published version 2.1.0 uses **10.5281/zenodo.22722487**.
+- The version 2.2.0 companion DOI is **10.5281/zenodo.25400944**. The previously published version 2.1.0 uses **10.5281/zenodo.22722487**.
 - Version 2.1.0 is a manuscript/artifact alignment update; the scientific data rows and headline result values are unchanged from version 2.0.0.

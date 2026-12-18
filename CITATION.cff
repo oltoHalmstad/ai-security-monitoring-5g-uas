@@ -3,7 +3,7 @@ message: "If you use this artifact, please cite the current Zenodo record and th
 title: "5G/UAS Wireless-Security Co-Simulation Dataset and Reproducibility Artifact for AI-Assisted Security Monitoring"
 type: dataset
 version: "2.2.0"
-doi: "10.5281/zenodo.25400577"
+doi: "10.5281/zenodo.25400944"
 date-released: 2026-12-17
 authors:
   - family-names: "Torstensson"

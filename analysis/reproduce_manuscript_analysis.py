@@ -1,7 +1,7 @@
 """Reproduce the primary robustness analyses used in the Wireless Networks manuscript.
 
 The two aggregate datasets are distributed in the companion Zenodo v2.2.0
-artifact (DOI: 10.5281/zenodo.25400577), not in this lightweight GitHub repository.
+artifact (DOI: 10.5281/zenodo.25400944), not in this lightweight GitHub repository.
 """
 from pathlib import Path
 import numpy as np
@@ -93,7 +93,7 @@ def transfer(train_name, train, test_name, test):
 
 
 if not SYN.exists() or not COS.exists():
-    raise SystemExit("Companion datasets not found. Download the published Zenodo v2.1.0 artifact (DOI: 10.5281/zenodo.25400577) and place the aggregate CSVs under data/ as documented in docs/REPRODUCIBILITY.md.")
+    raise SystemExit("Companion datasets not found. Download the companion Zenodo v2.2.0 artifact (DOI: 10.5281/zenodo.25400944) and place the aggregate CSVs under data/ as documented in docs/REPRODUCIBILITY.md.")
 
 syn = pd.read_csv(SYN)
 cos = pd.read_csv(COS)

@@ -17,9 +17,9 @@ Publication-facing result anchors in this repository are:
 
 **Feature-label note.** The archived result tables and scripts retain `traffic+5g` for backward compatibility. It is a **17-feature combined context bundle**, not a pure 5G-only ablation: 9 traffic/QoS fields; `source_port`, `destination_port`, and `protocol`; plus `network_slice_id`, `cell_id`, `signal_quality_dbm`, `handover_event`, and `handover_count`. Results for this bundle therefore should not be interpreted as establishing an isolated causal benefit of 5G-specific features.
 
-Companion Zenodo **v2.2.0** (revision R1; [archive DOI](https://doi.org/10.5281/zenodo.25400577)). Previous published version v2.1.0: **10.5281/zenodo.22722487**.
+Companion Zenodo **v2.2.0** (revision R1; [archive DOI](https://doi.org/10.5281/zenodo.25400944)). Previous published version v2.1.0: **10.5281/zenodo.22722487**.
 
-Public record: https://zenodo.org/records/25400577
+Public record: https://zenodo.org/records/25400944
 
 Previous published companion version: **v2.0.0**, DOI **10.5281/zenodo.22709680**.
 
@@ -35,7 +35,7 @@ schema/         44-column telemetry schema reference
 .github/        GitHub Actions validation workflow
 ```
 
-Large research data, 43 per-run CSVs, 43 YAML manifests, exact manuscript figures, source co-simulation code, and representative provenance are included in the companion **Zenodo v2.2.0** artifact at https://doi.org/10.5281/zenodo.25400577 rather than duplicated in this lightweight GitHub repository.
+Large research data, 43 per-run CSVs, 43 YAML manifests, exact manuscript figures, source co-simulation code, and representative provenance are included in the companion **Zenodo v2.2.0** artifact at https://doi.org/10.5281/zenodo.25400944 rather than duplicated in this lightweight GitHub repository.
 
 ## Quick repository validation
 
@@ -46,7 +46,7 @@ python analysis/validate_repository.py
 
 ## Reproduce manuscript analyses
 
-Download the companion [Zenodo v2.2.0 artifact](https://doi.org/10.5281/zenodo.25400577) and place its aggregate datasets at:
+Download the companion [Zenodo v2.2.0 artifact](https://doi.org/10.5281/zenodo.25400944) and place its aggregate datasets at:
 
 ```text
 data/synthetic_reference/drone_network_telemetry_dataset.csv
@@ -75,6 +75,6 @@ Datasets, documentation, metadata, reports, and figures are licensed under **CC 
 
 ## Citation and archival record
 
-Use `CITATION.cff`. The companion archival DOI for version 2.2.0 is **https://doi.org/10.5281/zenodo.25400577**. Version 2.1.0 remains available at **https://doi.org/10.5281/zenodo.22722487**. The previous published version 2.0.0 remains at **https://doi.org/10.5281/zenodo.22709680**.
+Use `CITATION.cff`. The companion archival DOI for version 2.2.0 is **https://doi.org/10.5281/zenodo.25400944**. Version 2.1.0 remains available at **https://doi.org/10.5281/zenodo.22722487**. The previous published version 2.0.0 remains at **https://doi.org/10.5281/zenodo.22709680**.
 
 Repository: https://github.com/oltoHalmstad/ai-security-monitoring-5g-uas
