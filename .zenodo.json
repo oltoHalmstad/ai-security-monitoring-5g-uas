@@ -50,7 +50,7 @@
   ],
   "license": "CC-BY-4.0",
   "version": "2.2.0",
-  "publication_date": "2026-12-17",
+  "publication_date": "2026-12-19",
   "access_right": "open",
   "related_identifiers": [
     {
@@ -70,5 +70,19 @@
     }
   ],
   "doi": "10.5281/zenodo.25400944",
-  "notes": "Code is MIT licensed. Data, documentation, reports and figures are CC BY 4.0."
+  "grants": [
+    {
+      "id": "10.13039/501100002322::001"
+    },
+    {
+      "id": "10.13039/501100003593::309505/2020-8"
+    },
+    {
+      "id": "10.13039/501100003593::311773/2023-0"
+    },
+    {
+      "id": "10.13039/501100003593::406517/2022-3"
+    }
+  ],
+  "notes": "Funding: CAPES Finance Code 001; CNPq grants 309505/2020-8 and 311773/2023-0; INCT-Signals grant 406517/2022-3; Future Industry Research Programme at Halmstad University; ELLIIT. Code is MIT licensed. Data, documentation, reports and figures are CC BY 4.0."
 }

@@ -4,7 +4,7 @@ title: "5G/UAS Wireless-Security Co-Simulation Dataset and Reproducibility Artif
 type: dataset
 version: "2.2.0"
 doi: "10.5281/zenodo.25400944"
-date-released: 2026-12-17
+date-released: 2026-12-19
 authors:
   - family-names: "Torstensson"
     given-names: "Olga"
