@@ -3,7 +3,7 @@
   "provenance": {
     "status": "reconstructed_from_primary_sources",
     "reference_doi": "10.5281/zenodo.20825334",
-    "companion_archive_doi": "10.5281/zenodo.25400346",
+    "companion_archive_doi": "10.5281/zenodo.25400577",
     "reference_dataset_md5": "bc1ae6f3ae56c28b02cc3c2a7749f779",
     "sources": [
       "documentation/source_documents/1 - UAS_CoSimulation_Setup_Instruction.docx",
