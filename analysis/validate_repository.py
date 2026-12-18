@@ -8,12 +8,17 @@ import sys
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-CURRENT_VERSION = "2.1.0"
-CURRENT_DOI = "10.5281/zenodo.22722487"
+CURRENT_VERSION = "2.2.0"
+CURRENT_DOI = "10.5281/zenodo.25400346"
 PRECURSOR_DOI = "10.5281/zenodo.20825334"
 REQUIRED_FILES = [
-    "README.md", "CITATION.cff", ".zenodo.json", "LICENSE", "LICENSE_CODE_MIT", "requirements.txt",
+    "README.md", "CITATION.cff", ".zenodo.json", "LICENSE", "LICENSE_CODE_MIT", "requirements.txt", "CHANGELOG.md",
     "analysis/validate_repository.py", "analysis/reproduce_manuscript_analysis.py",
+    "analysis/reproduce_revision_diagnostics.py", "analysis/reproduce_revision_ablation.py", "analysis/smoke_test_pipeline.py",
+    "results/expected_anchors.json",
+    "results/revision_R1/repeated_partitions.csv", "results/revision_R1/per_family_HGB_seed42.csv",
+    "results/revision_R1/benign_run_fpr_HGB_seed42.csv", "results/revision_R1/feature_ablation.csv",
+    "results/superseded/fair_groupwise_comparison_v2.1.0_archived.csv", "analysis/make_fig06.py",
     "docs/REPRODUCIBILITY.md", "docs/DATASET_CARD.md", "docs/MANUSCRIPT_ARTIFACT_ALIGNMENT.md",
     "results/fair_groupwise_comparison.csv", "results/cross_domain_transfer_results.csv",
     "results/distribution_shift_results.csv", "results/window_level_model_metrics.csv", "schema/schema_reference.json",
@@ -75,7 +80,8 @@ if (ROOT / ".zenodo.json").is_file():
     else:
         if zenodo.get("license") != "CC-BY-4.0": fail("Zenodo primary license must be CC-BY-4.0")
         if str(zenodo.get("version")) != CURRENT_VERSION: fail(f"Zenodo version must be {CURRENT_VERSION}")
-        if zenodo.get("publication_date") != "2026-09-12": fail("Zenodo publication_date must be 2026-09-12")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(zenodo.get("publication_date", ""))): fail("Zenodo publication_date must be YYYY-MM-DD")
+        if zenodo.get("doi") != CURRENT_DOI: fail("Zenodo metadata DOI mismatch")
         if CURRENT_DOI not in str(zenodo.get("description", "")): fail("Zenodo description does not contain current DOI")
         if [c.get("name") for c in zenodo.get("creators", [])] != EXPECTED_AUTHORS: fail("Zenodo creator order mismatch")
 
@@ -103,27 +109,20 @@ for n, raw in enumerate((ROOT / "requirements.txt").read_text(encoding="utf-8").
     line = raw.strip()
     if line and not line.startswith("#") and "==" not in line: fail(f"requirements line {n} is not pinned: {line}")
 
-group = dict_rows("results/fair_groupwise_comparison.csv")
-r = next((x for x in group if x.get("dataset") == "cosim" and x.get("feature_set") == "traffic+5g" and x.get("model") == "HGB"), None)
-if not r or not approx(r.get("macro_f1_mean"), 0.6259): fail("co-sim traffic+5g HGB result mismatch")
-r = next((x for x in group if x.get("dataset") == "synthetic" and x.get("feature_set") == "all" and x.get("model") == "HGB"), None)
-if not r or not approx(r.get("macro_f1_mean"), 0.9980): fail("synthetic all-feature HGB result mismatch")
-
+ANCHORS = json.loads((ROOT / "results/expected_anchors.json").read_text(encoding="utf-8")) if (ROOT / "results/expected_anchors.json").is_file() else {}
+for anchor in ANCHORS.get("anchors", []):
+    rows = dict_rows(anchor["file"])
+    r = next((x for x in rows if all(x.get(k) == str(val) for k, val in anchor["where"].items())), None)
+    if not r or not approx(r.get(anchor["column"]), float(anchor["expected"]), anchor.get("tol", 5e-4)):
+        fail(f"anchor mismatch: {anchor['label']} ({anchor['file']})")
 transfer = dict_rows("results/cross_domain_transfer_results.csv")
 if len(transfer) != 12 or {r.get("model") for r in transfer} != {"RF", "HGB"}: fail("transfer table must contain 12 RF/HGB rows")
-r = next((x for x in transfer if x.get("direction") == "synthetic_to_cosim" and x.get("feature_set") == "all" and x.get("model") == "RF"), None)
-if not r or not approx(r.get("macro_f1"), 0.4125286809): fail("synthetic-to-cosim RF all-feature result mismatch")
-
-shift = dict_rows("results/distribution_shift_results.csv")
-r = next((x for x in shift if x.get("subset") == "normal" and x.get("feature") == "packet_count"), None)
-if not r or not approx(r.get("ks_D"), 0.9928264093): fail("normal packet-count KS result mismatch")
-r = next((x for x in shift if x.get("subset") == "normal" and x.get("feature") == "api_request_count"), None)
-if not r or not approx(r.get("ks_D"), 0.9996725606): fail("normal API-request-count KS result mismatch")
-
 window = dict_rows("results/window_level_model_metrics.csv")
 if len(window) != 15: fail("window-level model table must contain 15 rows")
-r = next((x for x in window if x.get("model") == "gradient boosting" and x.get("dataset") == "Co-simulation" and x.get("feature_set") == "full feature set"), None)
-if not r or not approx(r.get("macro_f1"), 0.8239): fail("window-level HGB result mismatch")
+rep = dict_rows("results/revision_R1/repeated_partitions.csv")
+if len(rep) != 4: fail("repeated-partition table must contain 4 configuration rows")
+abl = dict_rows("results/revision_R1/feature_ablation.csv")
+if len(abl) != 12: fail("feature-ablation table must contain 12 rows (6 feature sets x 2 models)")
 
 for rel in ("README.md", "docs/REPRODUCIBILITY.md", "analysis/reproduce_manuscript_analysis.py"):
     path = ROOT / rel
@@ -146,4 +145,4 @@ if errors:
     print("REPOSITORY VALIDATION: FAILED")
     for error in errors: print("-", error)
     sys.exit(1)
-print(f"REPOSITORY VALIDATION: PASSED ({len(REQUIRED_FILES)} required files checked; manuscript result anchors aligned; Zenodo {CURRENT_VERSION} metadata aligned)")
+print(f"REPOSITORY VALIDATION: PASSED ({len(REQUIRED_FILES)} required files checked; {len(ANCHORS.get('anchors', []))} result anchors checked; Zenodo {CURRENT_VERSION} metadata aligned)")

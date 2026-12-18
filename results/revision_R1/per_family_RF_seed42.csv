@@ -1,0 +1,7 @@
+attack_type,rows,recall_malicious,recall_non_normal,to_suspicious
+control_protocol_attack,240,0.49166666666666664,0.5041666666666667,0.0125
+denial_of_service,420,0.6595238095238095,0.6857142857142857,0.02619047619047619
+identity_theft,240,0.5625,0.575,0.0125
+lateral_movement,240,0.475,0.575,0.1
+network_application_attack,240,0.675,0.675,0.0
+session_hijacking,240,0.5083333333333333,0.5708333333333333,0.0625

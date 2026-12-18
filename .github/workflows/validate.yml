@@ -40,3 +40,6 @@ jobs:
 
       - name: Compile analysis scripts
         run: python -m compileall -q analysis
+
+      - name: Smoke-test the modelling pipeline
+        run: python analysis/smoke_test_pipeline.py

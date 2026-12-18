@@ -1,0 +1,13 @@
+model,attack_type,malicious_rows,recall_as_malicious
+RF,control_protocol_attack,120,0.6416666666666667
+RF,denial_of_service,120,0.7833333333333333
+RF,identity_theft,120,0.575
+RF,lateral_movement,120,0.5333333333333333
+RF,network_application_attack,120,0.8166666666666667
+RF,session_hijacking,120,0.4666666666666667
+HGB,control_protocol_attack,120,0.6416666666666667
+HGB,denial_of_service,120,0.675
+HGB,identity_theft,120,0.6083333333333333
+HGB,lateral_movement,120,0.45
+HGB,network_application_attack,120,0.8083333333333333
+HGB,session_hijacking,120,0.475

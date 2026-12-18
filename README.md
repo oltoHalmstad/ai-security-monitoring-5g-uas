@@ -10,16 +10,16 @@ The manuscript evaluates the same ordered 44-column 5G/UAS security-telemetry sc
 
 Publication-facing result anchors in this repository are:
 
-- `results/fair_groupwise_comparison.csv`: matched five-fold mission/run-group validation. All-feature HGB macro-F1 is **0.998 ± 0.001** on the synthetic reference and **0.624 ± 0.057** on co-simulation; the historical artifact label `traffic+5g` reaches **0.626 ± 0.056** on co-simulation.
+- `results/fair_groupwise_comparison.csv`: matched five-fold mission/run-group validation. All-feature HGB macro-F1 is **0.998 ± 0.001** on the synthetic reference and **0.598 ± 0.057** on co-simulation; the historical artifact label `traffic+5g` reaches **0.597 ± 0.061** on co-simulation (values corrected in 2.2.0; see `docs/REPRODUCIBILITY.md`).
 - `results/cross_domain_transfer_results.csv`: complete RF/HGB zero-shot transfer. Synthetic→co-simulation RF reaches **0.413** macro-F1 with all features and **0.308** with `traffic+5g`; the latter predicts all target rows as normal.
 - `results/distribution_shift_results.csv`: all-row and normal-only KS diagnostics. Normal packet-count KS D is **0.993** and normal API-request-count D rounds to **1.000**.
 - `results/window_level_model_metrics.csv`: secondary 70/30 window-level comparison. HGB reaches **0.824** macro-F1 with the full co-simulation feature set and **0.820** with `traffic+5g`.
 
 **Feature-label note.** The archived result tables and scripts retain `traffic+5g` for backward compatibility. It is a **17-feature combined context bundle**, not a pure 5G-only ablation: 9 traffic/QoS fields; `source_port`, `destination_port`, and `protocol`; plus `network_slice_id`, `cell_id`, `signal_quality_dbm`, `handover_event`, and `handover_count`. Results for this bundle therefore should not be interpreted as establishing an isolated causal benefit of 5G-specific features.
 
-Published companion Zenodo **v2.1.0** DOI: **10.5281/zenodo.22722487**.
+Companion Zenodo **v2.2.0** (revision R1; [archive DOI](https://doi.org/10.5281/zenodo.25400346)). Previous published version v2.1.0: **10.5281/zenodo.22722487**.
 
-Public record: https://zenodo.org/records/22722487
+Public record: https://zenodo.org/records/25400346
 
 Previous published companion version: **v2.0.0**, DOI **10.5281/zenodo.22709680**.
 
@@ -35,7 +35,7 @@ schema/         44-column telemetry schema reference
 .github/        GitHub Actions validation workflow
 ```
 
-Large research data, 43 per-run CSVs, 43 YAML manifests, exact manuscript figures, source co-simulation code, and representative provenance are published in the companion **Zenodo v2.1.0** artifact at https://doi.org/10.5281/zenodo.22722487 rather than duplicated in this lightweight GitHub repository.
+Large research data, 43 per-run CSVs, 43 YAML manifests, exact manuscript figures, source co-simulation code, and representative provenance are included in the companion **Zenodo v2.2.0** artifact at https://doi.org/10.5281/zenodo.25400346 rather than duplicated in this lightweight GitHub repository.
 
 ## Quick repository validation
 
@@ -46,7 +46,7 @@ python analysis/validate_repository.py
 
 ## Reproduce manuscript analyses
 
-Download the published companion Zenodo v2.1.0 artifact from https://doi.org/10.5281/zenodo.22722487 and place its aggregate datasets at:
+Download the companion [Zenodo v2.2.0 artifact](https://doi.org/10.5281/zenodo.25400346) and place its aggregate datasets at:
 
 ```text
 data/synthetic_reference/drone_network_telemetry_dataset.csv
@@ -61,6 +61,10 @@ python analysis/reproduce_manuscript_analysis.py
 
 The script regenerates matched group-wise validation, RF/HGB zero-shot transfer, and KS distribution-shift tables under `analysis_outputs/`.
 
+## Revision R1 diagnostics
+
+`results/revision_R1/` holds the partition-stability, fold-composition, confusion-matrix, per-family, benign false-positive-rate, feature-ablation and compute-cost tables added in the first revision (Tables 5–7 and Section 5.3), produced by `analysis/reproduce_revision_diagnostics.py` and `analysis/reproduce_revision_ablation.py`. See `docs/REPRODUCIBILITY.md` for the correction to the group-validation results now reported in Table 4.
+
 ## Reproducibility boundary
 
 The original co-simulation environment used Ubuntu 24.04, ROS 2 Jazzy, Gazebo Sim 8.11.0, PX4 SITL/x500, OMNeT++ 6.0.1, INET 4.5, and Simu5G 1.2.2. Third-party simulator installations and several gigabytes of regenerable `.vec` and `.mcap` intermediates are not redistributed. The study therefore supports simulation/co-simulation claims, not field- or testbed-validation claims.
@@ -71,6 +75,6 @@ Datasets, documentation, metadata, reports, and figures are licensed under **CC 
 
 ## Citation and archival record
 
-Use `CITATION.cff`. The published companion archival DOI for version 2.1.0 is **https://doi.org/10.5281/zenodo.22722487**. The previous published version 2.0.0 remains at **https://doi.org/10.5281/zenodo.22709680**.
+Use `CITATION.cff`. The companion archival DOI for version 2.2.0 is **https://doi.org/10.5281/zenodo.25400346**. Version 2.1.0 remains available at **https://doi.org/10.5281/zenodo.22722487**. The previous published version 2.0.0 remains at **https://doi.org/10.5281/zenodo.22709680**.
 
 Repository: https://github.com/oltoHalmstad/ai-security-monitoring-5g-uas

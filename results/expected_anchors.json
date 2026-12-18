@@ -1,0 +1,102 @@
+{
+ "note": "Expected values checked by analysis/validate_repository.py. Edit here (not in the validator) when a result table is corrected. Since 2.2.0 results/fair_groupwise_comparison.csv is the output of analysis/reproduce_manuscript_analysis.py on the Zenodo CSVs (random_state=42); the superseded archived table is kept under results/superseded/.",
+ "anchors": [
+  {
+   "label": "co-sim combined-bundle HGB macro-F1 (Table 7)",
+   "file": "results/fair_groupwise_comparison.csv",
+   "where": {
+    "dataset": "cosim",
+    "feature_set": "traffic+5g",
+    "model": "HGB"
+   },
+   "column": "macro_f1_mean",
+   "expected": 0.5974
+  },
+  {
+   "label": "synthetic all-feature HGB macro-F1 (Table 7)",
+   "file": "results/fair_groupwise_comparison.csv",
+   "where": {
+    "dataset": "synthetic",
+    "feature_set": "all",
+    "model": "HGB"
+   },
+   "column": "macro_f1_mean",
+   "expected": 0.998
+  },
+  {
+   "label": "co-sim all-feature HGB macro-F1 (Table 7)",
+   "file": "results/fair_groupwise_comparison.csv",
+   "where": {
+    "dataset": "cosim",
+    "feature_set": "all",
+    "model": "HGB"
+   },
+   "column": "macro_f1_mean",
+   "expected": 0.5979
+  },
+  {
+   "label": "synthetic-to-cosim RF all-feature macro-F1 (Table 8)",
+   "file": "results/cross_domain_transfer_results.csv",
+   "where": {
+    "direction": "synthetic_to_cosim",
+    "feature_set": "all",
+    "model": "RF"
+   },
+   "column": "macro_f1",
+   "expected": 0.4125286809
+  },
+  {
+   "label": "normal packet-count KS D",
+   "file": "results/distribution_shift_results.csv",
+   "where": {
+    "subset": "normal",
+    "feature": "packet_count"
+   },
+   "column": "ks_D",
+   "expected": 0.9928264093
+  },
+  {
+   "label": "normal API-request-count KS D",
+   "file": "results/distribution_shift_results.csv",
+   "where": {
+    "subset": "normal",
+    "feature": "api_request_count"
+   },
+   "column": "ks_D",
+   "expected": 0.9996725606
+  },
+  {
+   "label": "window-level HGB full-feature macro-F1",
+   "file": "results/window_level_model_metrics.csv",
+   "where": {
+    "model": "gradient boosting",
+    "dataset": "Co-simulation",
+    "feature_set": "full feature set"
+   },
+   "column": "macro_f1",
+   "expected": 0.8239
+  },
+  {
+   "label": "ten-partition all-feature HGB mean macro-F1 (Table 9)",
+   "file": "results/revision_R1/repeated_partitions.csv",
+   "where": {
+    "feature_set": "all",
+    "model": "HGB"
+   },
+   "column": "mean_macro_f1",
+   "expected": 0.5934,
+   "tol": 0.001
+  },
+  {
+   "label": "ablation traffic-only HGB mean macro-F1 (Table 12)",
+   "file": "results/revision_R1/feature_ablation.csv",
+   "where": {
+    "feature_set": "traffic",
+    "model": "HGB"
+   },
+   "column": "macro_f1_mean",
+   "expected": 0.5101,
+   "tol": 0.001
+  }
+ ]
+}

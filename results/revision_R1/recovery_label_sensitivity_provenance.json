@@ -1,0 +1,13 @@
+{
+ "input": "data/cosimulation/drone_network_telemetry_cosim.csv",
+ "sha256": "893d354725d3b26b60f5317e17fee6b3d5fb341941fb64c424d30f3d0d66f7e3",
+ "n_rows": 17779,
+ "folds": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) on archived labels",
+ "pipeline": "hgb_pipe (all features)",
+ "policies_sec": [
+  5,
+  10,
+  15
+ ],
+ "note": "Recovery window re-derived from manifest label_windows (attack_stage=recovery start); dedicated suspicious scenarios unchanged; recovery after the final burst only, as archived."
+}
