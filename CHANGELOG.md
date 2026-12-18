@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.2.0 — 2026-12-17 (manuscript revision R1)
+## 2.2.0 — 2026-12-19 (manuscript revision R1)
 
 - Added `results/revision_R1/`: ten-partition run-group stability and per-fold composition (Section 4.4; Online Resource 3), pooled confusion matrices and per-attack-family recall (Table 5), per-run benign false-positive rates, paired-seed and per-run suspicious/malicious diagnostics (Online Resource 4), six-set run-group feature ablation (Table 6), recovery-label sensitivity on frozen folds with the archived fold assignment and out-of-fold predictions (Table 7; Online Resource 6), the setup-stage external hold-out (Online Resource 6), the manifest-derived run inventory and compute-cost measurements (Section 5.3) of the revised manuscript. Result files are named by content, not by manuscript table number (the interim `table09_`–`table12_` prefixes used while drafting were dropped).
 - Added `analysis/reproduce_revision_diagnostics.py`, `reproduce_revision_ablation.py`, `reproduce_recovery_sensitivity.py`, `reproduce_setup_holdout_and_inventory.py`, `make_fig06.py` and `make_fig07.py` (run from the repository root after placing the Zenodo CSVs and manifests under `data/` and `manifests/`).
