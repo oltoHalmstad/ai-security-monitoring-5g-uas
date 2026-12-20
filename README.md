@@ -65,6 +65,28 @@ The script regenerates matched group-wise validation, RF/HGB zero-shot transfer,
 
 `results/revision_R1/` holds the partition-stability, fold-composition, confusion-matrix, per-family, benign false-positive-rate, feature-ablation and compute-cost tables added in the first revision (Tables 5–7 and Section 5.3), produced by `analysis/reproduce_revision_diagnostics.py` and `analysis/reproduce_revision_ablation.py`. See `docs/REPRODUCIBILITY.md` for the correction to the group-validation results now reported in Table 4.
 
+### Online Resource 7 (Tables S15–S16)
+
+The [analysis script](analysis/reproduce_seed_variability_and_bootstrap.py) compares simulator-seed variability with condition effects and computes paired 95% percentile intervals from 2,000 complete-run bootstrap samples (seed 20261220). It regenerates five-fold HGB predictions once per feature set, then holds them fixed during resampling. The GitHub copy adapts the helper-loading step to this repository's primary analysis script.
+
+From [Zenodo v2.2.0](https://doi.org/10.5281/zenodo.25400944), place the following inputs at their original relative paths:
+
+- `data/cosimulation/drone_network_telemetry_cosim.csv`
+- `results/revision_R1/oof_predictions_all_HGB_seed42.csv`
+
+Run from the repository root in the study environment:
+
+```bash
+python analysis/reproduce_seed_variability_and_bootstrap.py
+```
+
+Check that the printed comparison with archived all-feature predictions is True. The script writes five CSVs under `results/revision_R1/`, including `run_bootstrap_ci.csv` and `seed_range_vs_effects.csv`. The [Zenodo v2.3.0 supplement](https://doi.org/10.5281/zenodo.25464914) contains the original script and reference outputs.
+
+### Revised manuscript figures
+
+- [Figure 2 — Feature provenance and the 44-column schema](figures/Fig02.webp)
+- [Figure 3 — Run-group validation, zero-shot transfer and marginal shift](figures/Fig03.webp)
+
 ## Reproducibility boundary
 
 The original co-simulation environment used Ubuntu 24.04, ROS 2 Jazzy, Gazebo Sim 8.11.0, PX4 SITL/x500, OMNeT++ 6.0.1, INET 4.5, and Simu5G 1.2.2. Third-party simulator installations and several gigabytes of regenerable `.vec` and `.mcap` intermediates are not redistributed. The study therefore supports simulation/co-simulation claims, not field- or testbed-validation claims.

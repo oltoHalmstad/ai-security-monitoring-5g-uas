@@ -7,7 +7,9 @@ import sys,numpy as np,pandas as pd,warnings
 warnings.filterwarnings('ignore')
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-src=open(ROOT/'analysis/reproduce_manuscript_analysis.py').read().split("syn=pd.read_csv(SYN)")[0]
+src=open(ROOT/'analysis/reproduce_manuscript_analysis.py').read().split("if not SYN.exists() or not COS.exists():")[0]
+if "def hgb_pipe(" not in src or "pd.read_csv(" in src:
+    raise RuntimeError("Unexpected primary analysis layout. Use the matching GitHub revision.")
 src=src.replace("OUT.mkdir(exist_ok=True)","")
 exec(src)
 OUT=ROOT/'results'/'revision_R1'; OUT.mkdir(exist_ok=True,parents=True)
